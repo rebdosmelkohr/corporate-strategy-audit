@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Allocation Efficiency — Corporate Strategy Audit</title>
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="app-sidebar" role="navigation" aria-label="Main navigation">
+    <a href="#" class="sidebar__logo">
+      <div class="sidebar__logo-icon" aria-hidden="true">📊</div>
+      <div>
+        <div class="sidebar__logo-text">Strategy Audit</div>
+        <div class="sidebar__logo-sub">Capital Allocation</div>
+      </div>
+    </a>
+
+    <nav class="sidebar__nav">
+      <div class="sidebar__section-label">Overview</div>
+      <a href="#overview" class="sidebar__link sidebar__link--active">
+        <span class="sidebar__link-icon" aria-hidden="true">🏠</span> Dashboard
+      </a>
+      <a href="#bcg" class="sidebar__link">
+        <span class="sidebar__link-icon" aria-hidden="true">🔲</span> BCG Matrix
+      </a>
+      <a href="#allocation" class="sidebar__link">
+        <span class="sidebar__link-icon" aria-hidden="true">📐</span> Allocation Gap
+      </a>
+      <a href="#roi" class="sidebar__link">
+        <span class="sidebar__link-icon" aria-hidden="true">📈</span> ROI Ranking
+      </a>
+
+      <div class="sidebar__section-label">Analysis</div>
+      <a href="#verticals" class="sidebar__link">
+        <span class="sidebar__link-icon" aria-hidden="true">🏢</span> Verticals
+      </a>
+      <a href="#recommendations" class="sidebar__link">
+        <span class="sidebar__link-icon" aria-hidden="true">💡</span> Recommendations
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ── Header ── -->
+  <header class="app-header">
+    <div>
+      <div class="header__title">Capital Allocation Efficiency</div>
+      <div class="header__subtitle">FY 2025 — 8 Business Verticals</div>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="header__badge">
+        <span>●</span> Live Analysis
+      </span>
+    </div>
+  </header>
+
+  <!-- ── Main Content ── -->
+  <main class="app-main" id="overview">
+
+    <div class="page-header">
+      <div class="page-header__eyebrow">Corporate Strategy Audit</div>
+      <h1 class="page-header__title">Capital Allocation Review</h1>
+      <p class="page-header__desc">
+        Evaluating CapEx / OpEx allocation across business verticals against ROI fundamentals.
+        Identifies the Egalitarian Trap and surfaces Stars vs. Legacy/Dogs using the BCG portfolio framework.
+      </p>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="section" aria-labelledby="kpi-heading">
+      <h2 class="sr-only" id="kpi-heading">Key Performance Indicators</h2>
+      <div class="grid-kpi" id="kpi-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="section" id="bcg" aria-labelledby="bcg-heading">
+      <div class="section__header">
+        <h2 class="section__title" id="bcg-heading">BCG Portfolio Matrix</h2>
+        <p class="section__desc">Bubble size represents total capital allocated (CapEx + OpEx). X-axis is inverted (high relative market share = left).</p>
+      </div>
+      <div class="grid-charts">
+        <div class="chart-card">
+          <div class="chart-card__header">
+            <div>
+              <div class="chart-card__title">BCG Matrix — Scatter View</div>
+              <div class="chart-card__subtitle">Relative Market Share vs. Revenue Growth Rate</div>
+            </div>
+          </div>
+          <div class="chart-card__canvas-wrap" style="height:380px">
+            <canvas id="bcg-scatter" aria-label="BCG scatter chart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card" id="allocation">
+          <div class="chart-card__header">
+            <div>
+              <div class="chart-card__title">Allocation Gap Analysis</div>
+              <div class="chart-card__subtitle">Actual vs. ROI-optimal capital share per vertical</div>
+            </div>
+          </div>
+          <div class="chart-card__canvas-wrap" style="height:380px">
+            <canvas id="allocation-bar" aria-label="Allocation gap bar chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROI Ranking -->
+    <section class="section" id="roi" aria-labelledby="roi-heading">
+      <div class="section__header">
+        <h2 class="section__title" id="roi-heading">ROI Ranking</h2>
+        <p class="section__desc">Return on invested capital (CapEx + OpEx) across all verticals, sorted descending.</p>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__canvas-wrap" style="height:340px">
+          <canvas id="roi-waterfall" aria-label="ROI ranking horizontal bar chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verticals Table -->
+    <section class="section" id="verticals" aria-labelledby="verticals-heading">
+      <div class="section__header">
+        <h2 class="section__title" id="verticals-heading">Vertical Detail</h2>
+        <p class="section__desc">Full capital allocation breakdown with ROI and allocation mismatch scores.</p>
+      </div>
+      <div class="chart-card" style="padding:0; overflow:hidden;">
+        <div class="data-table-wrap">
+          <table class="data-table" id="verticals-table">
+            <thead>
+              <tr>
+                <th>Vertical</th>
+                <th>Classification</th>
+                <th class="data-table__number">CapEx</th>
+                <th class="data-table__number">OpEx</th>
+                <th class="data-table__number">Revenue</th>
+                <th class="data-table__number">CM%</th>
+                <th class="data-table__number">ROI</th>
+                <th class="data-table__number">Actual Share</th>
+                <th class="data-table__number">Ideal Share</th>
+                <th class="data-table__number">Mismatch</th>
+              </tr>
+            </thead>
+            <tbody id="verticals-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="section" id="recommendations" aria-labelledby="rec-heading">
+      <div class="section__header">
+        <h2 class="section__title" id="rec-heading">Strategic Recommendations</h2>
+        <p class="section__desc">Actions derived from BCG classification and allocation mismatch analysis.</p>
+      </div>
+      <div id="recommendations-grid" class="grid-kpi">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
